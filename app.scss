@@ -68,8 +68,13 @@ body {
 		justify-content:flex-start;
 		align-items:center;
 		border-radius:10px 10px 0 0;
+		@media ( max-width:768px ) {
+			flex-wrap:wrap;
+			row-gap:.8em;
+		}
 		span {
 			margin-right:1em;
+			white-space:nowrap;
 		}
 		select {
 			display:inline-block;
@@ -88,27 +93,47 @@ body {
 				text-align:center;
 				margin-bottom: .5em;
 			}
-			.down-link {
-				display:inline-block;
-				padding:.4em 1em;
-				background-color:white;
-				color: black;
-				border-radius:4px;
+		}
+		// 다음 해 교회력 버튼: 오른쪽 정렬, '바로가기' 버튼과 아래쪽 기준선 맞춤
+		.next-year {
+			margin-left:auto;
+			align-self:flex-end;
+			+ .download {
+				margin-left:1em;
+			}
+		}
+		// 좁은 화면: 폭 100% 가상 요소로 줄을 끊어 버튼 두 개를 아래 줄로 내림
+		@media ( max-width:768px ) {
+			&::after {
+				content:'';
+				flex-basis:100%;
+				order:1;
+			}
+			.next-year, .download {
+				order:2;
+			}
+		}
+		.down-link {
+			display:inline-block;
+			padding:.4em 1em;
+			background-color:white;
+			color: black;
+			border-radius:4px;
+			position:relative;
+			box-shadow:1px 1px 4px rgba(0,0,0,.1);
+			text-decoration:none;
+			white-space:nowrap;
+
+			.feather {
+				width: 1.02em;
+				height: 1.02em;
 				position:relative;
-				box-shadow:1px 1px 4px rgba(0,0,0,.1);
-				text-decoration:none;
+				top:0.05em;
+			}
 
-				.feather {
-					width: 1.02em;
-					height: 1.02em;
-					position:relative;
-					top:0.05em;
-				}
-
-				&:hover {
-					background-color: #66C36B;
-					color: white;
-				}
+			&:hover {
+				background-color: #66C36B;
+				color: white;
 			}
 		}
 	}
